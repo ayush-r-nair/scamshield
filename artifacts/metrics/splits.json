@@ -1,0 +1,65 @@
+{
+  "class_counts": {
+    "email": {
+      "test": {
+        "0": 2593,
+        "1": 3251
+      },
+      "train": {
+        "0": 12103,
+        "1": 15172
+      },
+      "validation": {
+        "0": 2594,
+        "1": 3251
+      }
+    },
+    "sms": {
+      "test": {
+        "ham": 725,
+        "smishing": 79,
+        "spam": 65
+      },
+      "train": {
+        "ham": 3384,
+        "smishing": 370,
+        "spam": 305
+      },
+      "validation": {
+        "ham": 725,
+        "smishing": 79,
+        "spam": 65
+      }
+    },
+    "url": {
+      "test": {
+        "0": 14773,
+        "1": 19996
+      },
+      "train": {
+        "0": 68942,
+        "1": 93315
+      },
+      "validation": {
+        "0": 14773,
+        "1": 19996
+      }
+    }
+  },
+  "cleaned_sha256": {
+    "email": "261fa3d9f709436a6e1fd8a3eb1e66d48b210c3eeaa8e5d8380a8d92c2c44838",
+    "sms": "566ec74ab1fca4ce0ece29767f7405543af8dcd58aefd50ed8bd4a8de0d5fa02",
+    "url": "6506014655ae69a97c9db3bb8145a195334e323d625752dad985af3c52e989cd"
+  },
+  "excluded_urls": 3575,
+  "group_overlap": 0,
+  "manifest_sha256": "1ce53084ebb58b8a54b03b696c5ab16bacbe53a165e6a0307730d954132d57f1",
+  "protected_domains": 2693,
+  "seed": 42,
+  "suffix_package": "5.3.1",
+  "target": {
+    "test": 0.15,
+    "train": 0.7,
+    "validation": 0.15
+  }
+}

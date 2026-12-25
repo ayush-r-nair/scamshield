@@ -1,0 +1,136 @@
+{
+  "email": {
+    "after": {
+      "0": 17290,
+      "1": 21674
+    },
+    "before": {
+      "0": 17312,
+      "1": 21842
+    },
+    "bytes": 67902056,
+    "cleaned_sha256": "261fa3d9f709436a6e1fd8a3eb1e66d48b210c3eeaa8e5d8380a8d92c2c44838",
+    "conflict_groups": 0,
+    "encoding": "utf-8-sig",
+    "excluded": {
+      "duplicate": 190
+    },
+    "file": "CEAS_08.csv",
+    "input_columns": [
+      "sender",
+      "receiver",
+      "date",
+      "subject",
+      "body",
+      "label",
+      "urls"
+    ],
+    "raw_sha256": "22375e7d5f5a8229dbe987914ee9b3705656c590038662a7df6054629b376074"
+  },
+  "sms": {
+    "after": {
+      "ham": 4834,
+      "smishing": 528,
+      "spam": 435
+    },
+    "before": {
+      "ham": 4844,
+      "smishing": 638,
+      "spam": 489
+    },
+    "bytes": 595987,
+    "cleaned_sha256": "566ec74ab1fca4ce0ece29767f7405543af8dcd58aefd50ed8bd4a8de0d5fa02",
+    "conflict_groups": 34,
+    "encoding": "cp1252",
+    "excluded": {
+      "conflict": 68,
+      "duplicate": 106
+    },
+    "file": "Dataset_5971.csv",
+    "input_columns": [
+      "LABEL",
+      "TEXT",
+      "URL",
+      "EMAIL",
+      "PHONE"
+    ],
+    "raw_sha256": "649844f1c62a6b27e145eaf17a65f7010c56c390e11a794ea8329993a05ba71e"
+  },
+  "url": {
+    "after": {
+      "0": 100520,
+      "1": 134850
+    },
+    "before": {
+      "0": 100945,
+      "1": 134850
+    },
+    "bytes": 56854345,
+    "cleaned_sha256": "6506014655ae69a97c9db3bb8145a195334e323d625752dad985af3c52e989cd",
+    "conflict_groups": 0,
+    "encoding": "utf-8-sig",
+    "excluded": {
+      "duplicate": 425
+    },
+    "file": "PhiUSIIL_Phishing_URL_Dataset.csv",
+    "input_columns": [
+      "FILENAME",
+      "URL",
+      "URLLength",
+      "Domain",
+      "DomainLength",
+      "IsDomainIP",
+      "TLD",
+      "URLSimilarityIndex",
+      "CharContinuationRate",
+      "TLDLegitimateProb",
+      "URLCharProb",
+      "TLDLength",
+      "NoOfSubDomain",
+      "HasObfuscation",
+      "NoOfObfuscatedChar",
+      "ObfuscationRatio",
+      "NoOfLettersInURL",
+      "LetterRatioInURL",
+      "NoOfDegitsInURL",
+      "DegitRatioInURL",
+      "NoOfEqualsInURL",
+      "NoOfQMarkInURL",
+      "NoOfAmpersandInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "SpacialCharRatioInURL",
+      "IsHTTPS",
+      "LineOfCode",
+      "LargestLineLength",
+      "HasTitle",
+      "Title",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "NoOfURLRedirect",
+      "NoOfSelfRedirect",
+      "HasDescription",
+      "NoOfPopup",
+      "NoOfiFrame",
+      "HasExternalFormSubmit",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Bank",
+      "Pay",
+      "Crypto",
+      "HasCopyrightInfo",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "label"
+    ],
+    "raw_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6"
+  }
+}

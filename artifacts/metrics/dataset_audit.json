@@ -1,0 +1,114 @@
+{
+  "email": {
+    "blank_cells_by_column": {
+      "column_2": 462,
+      "subject": 28
+    },
+    "character_lengths": {
+      "body": {
+        "p0": 14,
+        "p100": 143996,
+        "p25": 224,
+        "p50": 570,
+        "p75": 1643,
+        "p95": 4749
+      },
+      "subject": {
+        "p0": 0,
+        "p100": 285,
+        "p25": 25,
+        "p50": 35,
+        "p75": 50,
+        "p95": 76
+      }
+    },
+    "columns": 7,
+    "conflicting_normalized_groups": 0,
+    "empty_content_rows": 0,
+    "encoding_used": "utf-8-sig",
+    "extra_identical_content_rows": 0,
+    "extra_identical_rows": 0,
+    "extra_normalized_content_rows": 190,
+    "file": "CEAS_08.csv",
+    "label_counts": {
+      "0": 17312,
+      "1": 21842
+    },
+    "label_percent": {
+      "0": 44.22,
+      "1": 55.78
+    },
+    "rows": 39154,
+    "sha256": "22375e7d5f5a8229dbe987914ee9b3705656c590038662a7df6054629b376074",
+    "wrong_width_rows_excluded": 0
+  },
+  "sms": {
+    "blank_cells_by_column": {},
+    "character_lengths": {
+      "TEXT": {
+        "p0": 2,
+        "p100": 910,
+        "p25": 38,
+        "p50": 66,
+        "p75": 127,
+        "p95": 162
+      }
+    },
+    "columns": 5,
+    "conflicting_normalized_groups": 34,
+    "empty_content_rows": 0,
+    "encoding_used": "cp1252",
+    "extra_identical_content_rows": 22,
+    "extra_identical_rows": 17,
+    "extra_normalized_content_rows": 140,
+    "file": "Dataset_5971.csv",
+    "label_counts": {
+      "ham": 4844,
+      "smishing": 638,
+      "spam": 489
+    },
+    "label_percent": {
+      "ham": 81.13,
+      "smishing": 10.68,
+      "spam": 8.19
+    },
+    "rows": 5971,
+    "sha256": "649844f1c62a6b27e145eaf17a65f7010c56c390e11a794ea8329993a05ba71e",
+    "wrong_width_rows_excluded": 0
+  },
+  "url": {
+    "blank_cells_by_column": {},
+    "character_lengths": {
+      "URL": {
+        "p0": 14,
+        "p100": 6097,
+        "p25": 24,
+        "p50": 28,
+        "p75": 35,
+        "p95": 74
+      }
+    },
+    "columns": 56,
+    "conflicting_normalized_groups": 0,
+    "empty_content_rows": 0,
+    "encoding_used": "utf-8-sig",
+    "extra_identical_content_rows": 425,
+    "extra_identical_rows": 0,
+    "extra_normalized_content_rows": 425,
+    "file": "PhiUSIIL_Phishing_URL_Dataset.csv",
+    "label_counts": {
+      "0": 100945,
+      "1": 134850
+    },
+    "label_percent": {
+      "0": 42.81,
+      "1": 57.19
+    },
+    "nonempty_urls_failing_basic_check": 0,
+    "repeated_hostnames": 5531,
+    "rows": 235795,
+    "sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+    "unique_hostnames": 220077,
+    "wrong_width_rows_excluded": 0
+  }
+}
