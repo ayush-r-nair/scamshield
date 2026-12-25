@@ -1,0 +1,61 @@
+# Local planning documents and starter archive
+/AGENTS.md
+/ARCHITECTURE.md
+/CODEX_PROMPTS.md
+/DATASETS.md
+/PROJECT_SPEC.md
+/ROADMAP.md
+/START_HERE.md
+/ScamShield_Codex_Starter_Pack.zip
+
+# Local editors and operating system files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python environments, builds and test output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Private data, local scans and trained models
+/data/raw/
+/data/processed/
+/data/private/
+/artifacts/models/
+uploads/
+scans/
+*.sqlite*
+*.db
+*.joblib
+*.pkl
+*.safetensors
+*.pt
+*.onnx
+*.log
+
+# Node.js and Next.js
+node_modules/
+.next/
+/frontend/out/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
