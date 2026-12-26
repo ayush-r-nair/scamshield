@@ -6,8 +6,18 @@ suggest ways to verify a request independently.
 
 ## Current status
 
-The development environment and smoke tests are ready. No datasets have
-been audited, no models have been trained, and scanning is unavailable.
+Phase 2 includes locally trained SMS, URL and experimental email classifiers.
+The application, OCR and combined risk assessment are still pending.
+
+| Held-out task | Records | Macro F1 | Target precision | Target recall |
+|---|---:|---:|---:|---:|
+| [SMS smishing](artifacts/metrics/sms-v1.md) | 869 | 89.29% | 86.42% | 88.61% |
+| [URL phishing](artifacts/metrics/url-v1.md) | 34,769 | 74.57% | 83.61% | 56.19% |
+| [Email phishing](artifacts/metrics/email-v1.md) | 2,966 | 98.89% | 99.07% | 96.83% |
+
+Email labels are confounded with archive source. Generalization to current
+inboxes is unknown. The hostname model misses many phishing URLs. No model can verify
+safety. See the [Phase 2 report](docs/phase_2.md) for limitations and commands.
 
 ## Windows setup
 

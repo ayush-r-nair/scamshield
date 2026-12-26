@@ -1,12 +1,8 @@
-#Synthetic fixtures only. No real messages or datasets are required.
-
 import json
 import tempfile
 import unittest
 from pathlib import Path
-
 from ml.preprocessing.audit import audit
-
 
 class AuditTests(unittest.TestCase):
     def check_csv(self, kind, text):

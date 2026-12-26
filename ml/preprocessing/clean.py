@@ -1,4 +1,3 @@
-"""Build private, deduplicated JSONL files from the audited CSVs."""
 import csv
 import hashlib
 import json
@@ -13,15 +12,12 @@ else:
 PRIVATE = ROOT / "data/processed"
 METRICS = ROOT / "artifacts/metrics"
 
-
 def sha(path):
     with path.open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
 
-
 def save(path, obj):
     path.write_text(json.dumps(obj, sort_keys=True, indent=2) + "\n", encoding="utf8")
-
 
 def clean(kind, path, out):
     _, encoding, target, columns, allowed = SOURCES[kind]

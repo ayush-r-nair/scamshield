@@ -1,14 +1,10 @@
-"""Synthetic Phase 1 fixtures only."""
 import csv
 import json
 import socket
 from collections import Counter
-
 import pytest
-
 from ml.preprocessing.clean import PRIVATE, METRICS, SOURCES, clean, sha
 from ml.preprocessing.split import build, check, domain, groups_for_text
-
 
 def test_quarantine(tmp_path):
     source = tmp_path / "fixture.csv"
@@ -20,7 +16,6 @@ def test_quarantine(tmp_path):
     with pytest.raises(ValueError, match="Unexpected label"):
         clean("sms", source, tmp_path)
 
-
 def test_templates_and_threads():
     groups = groups_for_text({
         1: {"TEXT": "your example order number 123"},
@@ -30,7 +25,6 @@ def test_templates_and_threads():
     assert len(set(groups.values())) == 1
     with pytest.raises(ValueError, match="overlap"):
         check(groups, dict.fromkeys(groups, 0), {1: "train", 2: "test", 3: "train"})
-
 
 def test_pipeline(tmp_path, monkeypatch):
     def offline(*args, **kwargs):
@@ -65,7 +59,6 @@ def test_pipeline(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="changed"):
         build(tmp_path, meta)
 
-
 def test_local_manifest():
     manifest = PRIVATE / "splits.csv"
     if not manifest.exists() and not PRIVATE.exists():
@@ -74,7 +67,6 @@ def test_local_manifest():
         pytest.skip("Run cleaning and splitting for local verification")
     report = json.loads((METRICS / "splits.json").read_text(encoding="utf8"))
     verify_manifest(PRIVATE, report)
-
 
 def verify_manifest(folder, report):
     manifest = folder / "splits.csv"
@@ -103,7 +95,6 @@ def verify_manifest(folder, report):
         assert counts == report["class_counts"][kind]
         assert all(set(c) == SOURCES[kind][-1] for c in counts.values())
     assert not membership
-
 
 def list_header_skipped(f):
     reader = csv.reader(f)

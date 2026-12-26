@@ -1,11 +1,8 @@
-"""Phase 0 checks. No datasets, model training or external services."""
-
 import socket
 import sys
 from importlib import import_module
 from importlib.metadata import version
 from pathlib import Path
-
 import pytest
 
 def test_python_environment():

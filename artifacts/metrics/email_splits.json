@@ -1,0 +1,78 @@
+{
+  "counts": {
+    "test": {
+      "0": 2745,
+      "1": 221
+    },
+    "train": {
+      "0": 12810,
+      "1": 1030
+    },
+    "validation": {
+      "0": 2745,
+      "1": 221
+    }
+  },
+  "doi": "10.5281/zenodo.8339691",
+  "excluded": {
+    "conflicting_representatives": 0,
+    "duplicate": 1658,
+    "empty": 1,
+    "mailbox_metadata": 2,
+    "oversized": 14,
+    "source_or_label": 15694
+  },
+  "group_overlap": 0,
+  "groups": 15709,
+  "raw": {
+    "enron": {
+      "bytes": 44837129,
+      "counts": {
+        "0": 15791,
+        "1": 13976
+      },
+      "file": "Enron.csv",
+      "md5": "10489e0fdcc8af6fe62135c689367d40",
+      "sha256": "11f28a5bdd3603f1829681ab6b55071b5f9af781b4e6694e39216b2996a96883"
+    },
+    "nazario": {
+      "bytes": 7811841,
+      "counts": {
+        "1": 1565
+      },
+      "file": "nazario-v1.csv",
+      "md5": "4022d055bb7cf8602f30f768f652e91e",
+      "sha256": "b8fbc4158fbdfaff1ed98584c43d72e283c6352d7ade4d457d34c1d79488d184"
+    },
+    "spamassassin": {
+      "bytes": 14879195,
+      "counts": {
+        "0": 4091,
+        "1": 1718
+      },
+      "file": "SpamAssasin.csv",
+      "md5": "d921e0b2333bfaa058bd38193e6b3fbd",
+      "sha256": "3bfe8f8abff89f69a98456be50413c2fcb20a476141116dd84ee1507b980c00e"
+    }
+  },
+  "rows": 19772,
+  "seed": 42,
+  "sha256": "6f915eb0e6722ff5c6bc0ceec27636d9244ebdc9f2dd41cd3b2175d4be37990c",
+  "sources": {
+    "test": {
+      "enron": 2315,
+      "nazario": 221,
+      "spamassassin": 430
+    },
+    "train": {
+      "enron": 9633,
+      "nazario": 1030,
+      "spamassassin": 3177
+    },
+    "validation": {
+      "enron": 2304,
+      "nazario": 221,
+      "spamassassin": 441
+    }
+  }
+}

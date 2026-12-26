@@ -18,6 +18,9 @@ artifacts may persist. Do not assume coverage of recent Indian scams.
 
 ## Email
 
+Phase 2 uses [a separate email v1 corpus](../email.md) and private split.
+The following hold applies to CEAS-08 only.
+
 Arifa Islam Champa, [Phishing Email Curated Datasets v1, Zenodo 2023](https://zenodo.org/records/8339691).
 Save CEAS_08.csv under data/raw/email. The publisher MD5 matches
 1f0d59191eec892a709995d48cd8decb. The [NLM catalog](https://datasetcatalog.nlm.nih.gov/dataset?q=0002120019)

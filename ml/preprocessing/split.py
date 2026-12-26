@@ -1,11 +1,9 @@
-"""Freeze a private split manifest. No model fitting or network requests."""
 import csv
 import json
 import random
 import re
 from collections import Counter, defaultdict
 from ipaddress import ip_address
-
 import tldextract
 
 if __package__:
@@ -17,7 +15,6 @@ SEED = 42
 RATIOS = {"train": .7, "validation": .15, "test": .15}
 EXTRACT = tldextract.TLDExtract(suffix_list_urls=(), cache_dir=None)
 LINK = re.compile(r"https?://[^\s<>\"']+", re.I)
-
 
 def domain(url):
     host = web_host(url)
@@ -33,12 +30,11 @@ def domain(url):
         return None
     return EXTRACT(host).top_domain_under_public_suffix or host
 
-
 def text_keys(row):
     body = row.get("TEXT") or row.get("body") or row["subject"]
     norm = " ".join(body.casefold().split())
     yield digest(("body", norm))
-    # Approximate campaign templates despite changed links, codes and punctuation.
+    # approximate campaign templates despite changed links, codes and punctuation
     template = re.sub(r"\d+", "0", LINK.sub(" LINK ", norm))
     words = re.findall(r"\w+", template)
     if len(words) >= 5:
@@ -49,9 +45,8 @@ def text_keys(row):
         if len(subject) >= 12:
             yield digest(("thread", subject))
 
-
 def groups_for_text(records):
-    # Merge intersecting body, template and thread keys transitively.
+    # merge intersecting body, template and thread keys transitively
     parent, seen = {}, {}
 
     def root(i):
@@ -66,7 +61,6 @@ def groups_for_text(records):
             a, b = root(i), root(seen.setdefault(key, i))
             parent[max(a, b)] = min(a, b)
     return {i: root(i) for i in records}
-
 
 def assign(groups, labels):
     members = defaultdict(list)
@@ -93,7 +87,6 @@ def assign(groups, labels):
     check(groups, labels, result)
     return result
 
-
 def check(groups, labels, result):
     if groups.keys() != result.keys() or labels.keys() != result.keys():
         raise ValueError("Missing split membership")
@@ -104,7 +97,6 @@ def check(groups, labels, result):
     for part in RATIOS:
         if {labels[i] for i in result if result[i] == part} != set(labels.values()):
             raise ValueError(f"Missing class in {part}. Review grouping before continuing.")
-
 
 def build(folder, cleaning):
     def read(kind):
@@ -156,7 +148,6 @@ def build(folder, cleaning):
                 protected_domains=len(protected), manifest_sha256=sha(manifest),
                 group_overlap=0, suffix_package=tldextract.__version__,
                 cleaned_sha256={k: v["cleaned_sha256"] for k, v in cleaning.items()})
-
 
 if __name__ == "__main__":
     metadata = json.loads((METRICS / "cleaning.json").read_text(encoding="utf8"))

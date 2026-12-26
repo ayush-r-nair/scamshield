@@ -1,0 +1,49 @@
+{
+  "bytes": 191121228,
+  "counts": {
+    "trec5": {
+      "0": 29929,
+      "1": 19654,
+      "blank_body": 1,
+      "blank_subject": 1046,
+      "marker": 414,
+      "placeholder": 44441
+    },
+    "trec6": {
+      "0": 11208,
+      "1": 3797,
+      "blank_body": 0,
+      "blank_subject": 136,
+      "marker": 2,
+      "placeholder": 13721
+    },
+    "trec7": {
+      "0": 19513,
+      "1": 24583,
+      "blank_body": 0,
+      "blank_subject": 273,
+      "marker": 16,
+      "placeholder": 41861
+    },
+    "unknown": {
+      "blank_body": 0,
+      "blank_subject": 0,
+      "marker": 0,
+      "placeholder": 1,
+      "unavailable": 1
+    }
+  },
+  "doi": "10.5281/zenodo.18471483",
+  "lengths": {
+    "p0": 3,
+    "p100": 31134,
+    "p25": 418,
+    "p50": 838,
+    "p75": 1571,
+    "p95": 3675
+  },
+  "md5": "aa8f59e96787cbd696c0b650e5400dc9",
+  "rows": 108685,
+  "sha256": "5bf5371897ab4e4aa7ac6d8f499869e6c32e4456ed09636731e4069947b69f4f",
+  "version": "2.0"
+}

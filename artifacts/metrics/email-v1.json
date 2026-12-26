@@ -1,0 +1,115 @@
+{
+  "version": "email-v1",
+  "partition": "test",
+  "labels": [
+    "legitimate",
+    "phishing"
+  ],
+  "positive_class": 1,
+  "threshold": 0.5,
+  "candidate": "word_svm",
+  "seed": 42,
+  "split_sha256": "6f915eb0e6722ff5c6bc0ceec27636d9244ebdc9f2dd41cd3b2175d4be37990c",
+  "train_n": 13840,
+  "test_n": 2966,
+  "test_groups": 2966,
+  "artifact": {
+    "sha256": "aa29a709c860234b6c827603b754399fc983a74a9a3b6e8ae274145aab5308bd",
+    "bytes": 340254,
+    "load_ms": 92.49129996169358,
+    "first_ms": 1.3707000762224197,
+    "median_ms": 0.7180499960668385,
+    "p95_ms": 0.8212399552576243,
+    "synthetic_warm_n": 100,
+    "fit_seconds": 15.30594990006648
+  },
+  "scores": {
+    "report": {
+      "legitimate": {
+        "precision": 0.9974545454545455,
+        "recall": 0.9992714025500911,
+        "f1-score": 0.9983621474067333,
+        "support": 2745.0
+      },
+      "phishing": {
+        "precision": 0.9907407407407407,
+        "recall": 0.9683257918552036,
+        "f1-score": 0.9794050343249427,
+        "support": 221.0
+      },
+      "accuracy": 0.9969656102494943,
+      "macro avg": {
+        "precision": 0.9940976430976431,
+        "recall": 0.9837985972026473,
+        "f1-score": 0.988883590865838,
+        "support": 2966.0
+      },
+      "weighted avg": {
+        "precision": 0.9969542923049329,
+        "recall": 0.9969656102494943,
+        "f1-score": 0.9969496315634846,
+        "support": 2966.0
+      }
+    },
+    "confusion": [
+      [
+        2743,
+        2
+      ],
+      [
+        7,
+        214
+      ]
+    ],
+    "false_positive_rate": 0.0007285974499089253,
+    "average_precision": 0.9947520042231447,
+    "brier": 0.002509171070002314,
+    "log_loss": 0.011673471554735377,
+    "calibration": {
+      "mean_score": [
+        0.0006850201367214208,
+        0.13546911048391747,
+        0.25474524171907326,
+        0.31787749264904736,
+        0.45402921236527927,
+        0.5342908064736095,
+        0.640668468872426,
+        0.7294181779324524,
+        0.8630674584117044,
+        0.9960773375713259
+      ],
+      "observed_fraction": [
+        0.0007307270734380709,
+        0.2,
+        0.3333333333333333,
+        0.3333333333333333,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.9903381642512077
+      ]
+    },
+    "batch_seconds": 0.3849603000562638,
+    "alert_rate_by_source": {
+      "enron": 0.0008639308855291577,
+      "nazario": 0.9683257918552036,
+      "spamassassin": 0.0
+    },
+    "recall_interval": [
+      0.9452646724007083,
+      0.9903404756951667
+    ]
+  },
+  "python": "3.11.9",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "system": "Windows",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "joblib": "1.5.3",
+  "model_type": "CalibratedClassifierCV",
+  "features": "word TF-IDF 1-2, min_df=2, max_features=15000",
+  "classifier": "LinearSVC C=1, sigmoid, StratifiedGroupKFold(3)"
+}

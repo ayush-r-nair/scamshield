@@ -1,0 +1,114 @@
+{
+  "version": "url-v1",
+  "partition": "test",
+  "labels": [
+    "legitimate",
+    "phishing"
+  ],
+  "threshold": 0.3,
+  "positive_class": "phishing",
+  "source_codes": {
+    "0": "phishing",
+    "1": "legitimate"
+  },
+  "seed": 42,
+  "manifest": "1ce53084ebb58b8a54b03b696c5ab16bacbe53a165e6a0307730d954132d57f1",
+  "url": "6506014655ae69a97c9db3bb8145a195334e323d625752dad985af3c52e989cd",
+  "pipeline": "Pipeline(steps=[('tfidfvectorizer',\n                 TfidfVectorizer(analyzer='char', max_features=30000, min_df=5,\n                                 ngram_range=(2, 4), sublinear_tf=True)),\n                ('logisticregression',\n                 LogisticRegression(C=2, max_iter=500, random_state=42))])",
+  "train_n": 162257,
+  "test_n": 34769,
+  "test_groups": 33718,
+  "artifact": {
+    "sha256": "ba5f92b70753d9fa11d661b5b77ab08319d5828b4de018943849624e02a64b0f",
+    "bytes": 514033,
+    "load_ms": 145.0926000252366,
+    "first_ms": 0.9448999771848321,
+    "median_ms": 0.37065002834424376,
+    "p95_ms": 0.41382000781595707,
+    "synthetic_warm_n": 100,
+    "fit_seconds": 8.671043999958783
+  },
+  "scores": {
+    "report": {
+      "legitimate": {
+        "precision": 0.7394629845819412,
+        "recall": 0.918633726745349,
+        "f1-score": 0.8193679327341258,
+        "support": 19996.0
+      },
+      "phishing": {
+        "precision": 0.8361200644641418,
+        "recall": 0.5619034725512759,
+        "f1-score": 0.6721185377110238,
+        "support": 14773.0
+      },
+      "accuracy": 0.7670626132474331,
+      "macro avg": {
+        "precision": 0.7877915245230415,
+        "recall": 0.7402685996483125,
+        "f1-score": 0.7457432352225748,
+        "support": 34769.0
+      },
+      "weighted avg": {
+        "precision": 0.7805316101132981,
+        "recall": 0.7670626132474331,
+        "f1-score": 0.7568031390191416,
+        "support": 34769.0
+      }
+    },
+    "confusion": [
+      [
+        18369,
+        1627
+      ],
+      [
+        6472,
+        8301
+      ]
+    ],
+    "false_positive_rate": 0.08136627325465093,
+    "average_precision": 0.8240322404841249,
+    "brier": 0.18686210594041328,
+    "log_loss": 0.5787622315682798,
+    "calibration": {
+      "mean_score": [
+        0.04893506075783547,
+        0.14239633791315687,
+        0.24522702265720295,
+        0.3464486430687367,
+        0.4463968757333011,
+        0.549169096432068,
+        0.6497893086495073,
+        0.7504817573695454,
+        0.8535562688094436,
+        0.9600195755186909
+      ],
+      "observed_fraction": [
+        0.16853772914594287,
+        0.338839590443686,
+        0.47007553747821035,
+        0.5747188002142475,
+        0.6959619952494062,
+        0.7940876656472987,
+        0.8644646924829157,
+        0.9225806451612903,
+        0.9703215169002474,
+        0.9928469241773963
+      ]
+    },
+    "batch_seconds": 0.6636098000453785,
+    "recall_interval": [
+      0.5535171869609914,
+      0.570714186192193
+    ]
+  },
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "system": "Windows",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "python": "3.11.9",
+  "scipy": "1.16.3",
+  "joblib": "1.5.3",
+  "suffix_package": "5.3.1",
+  "description": "Hostname character TF-IDF (2\u20134, up to 30,000 terms) and logistic regression (C=2)."
+}

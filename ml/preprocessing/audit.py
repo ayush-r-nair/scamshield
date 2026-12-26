@@ -1,5 +1,3 @@
-#auditing file for preprocessing all 3 datasets 
-
 import csv
 import hashlib
 import json
@@ -8,19 +6,17 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
-# Encoding, label column, content columns and recognized labels.
-# Numeric labels are kept as codes until their meanings are verified.
+# encoding, label column, content columns and recognized labels
+# numeric labels are kept as codes until their meanings are verified
 SOURCES = {
     "sms": ("Dataset_5971.csv", "cp1252", "LABEL", ("TEXT",), {"ham", "spam", "smishing"}),
     "email": ("CEAS_08.csv", "utf-8-sig", "label", ("subject", "body"), {"0", "1"}),
     "url": ("PhiUSIIL_Phishing_URL_Dataset.csv", "utf-8-sig", "label", ("URL",), {"0", "1"}),
 }
 
-
 def digest(fields):
     # Preserve field boundaries without keeping messages in memory.
     return hashlib.sha256(json.dumps(fields, ensure_ascii=False).encode()).digest()
-
 
 def length_summary(lengths):
     if not lengths:
@@ -28,7 +24,6 @@ def length_summary(lengths):
     lengths.sort()
     return {f"p{p}": lengths[round((len(lengths) - 1) * p / 100)]
             for p in (0, 25, 50, 75, 95, 100)}
-
 
 def web_host(value):
     """Structural check only. Never request or resolve a URL."""
@@ -42,7 +37,6 @@ def web_host(value):
     except ValueError:
         pass
     return None
-
 
 def audit(kind, path):
     _, encoding, target, columns, allowed = SOURCES[kind]
@@ -109,7 +103,6 @@ def audit(kind, path):
                       unique_hostnames=len(hosts),
                       repeated_hostnames=sum(n > 1 for n in hosts.values()))
     return result
-
 
 if __name__ == "__main__":
     reports = {}

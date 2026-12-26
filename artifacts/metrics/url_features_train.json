@@ -1,0 +1,272 @@
+{
+  "classes": {
+    "legitimate": {
+      "accepted": 93315,
+      "features": {
+        "digit_ratio": {
+          "mean": 0.0019392185030528116,
+          "median": 0.0,
+          "nonzero": 2405,
+          "p95": 0.0
+        },
+        "escape_count": {
+          "mean": 0.0,
+          "median": 0.0,
+          "nonzero": 0,
+          "p95": 0.0
+        },
+        "fragment_length": {
+          "mean": 0.0,
+          "median": 0.0,
+          "nonzero": 0,
+          "p95": 0.0
+        },
+        "host_digit_ratio": {
+          "mean": 0.002905736355589963,
+          "median": 0.0,
+          "nonzero": 2405,
+          "p95": 0.0
+        },
+        "host_dots": {
+          "mean": 2.157552376359642,
+          "median": 2.0,
+          "nonzero": 93315,
+          "p95": 3.0
+        },
+        "host_hyphens": {
+          "mean": 0.08390933933451214,
+          "median": 0.0,
+          "nonzero": 7015,
+          "p95": 1.0
+        },
+        "host_length": {
+          "mean": 19.234592509242887,
+          "median": 19.0,
+          "nonzero": 93315,
+          "p95": 28.0
+        },
+        "https": {
+          "mean": 1.0,
+          "median": 1.0,
+          "nonzero": 93315,
+          "p95": 1.0
+        },
+        "idna_host": {
+          "mean": 0.0,
+          "median": 0.0,
+          "nonzero": 0,
+          "p95": 0.0
+        },
+        "ip_literal": {
+          "mean": 0.0,
+          "median": 0.0,
+          "nonzero": 0,
+          "p95": 0.0
+        },
+        "nonstandard_port": {
+          "mean": 0.0,
+          "median": 0.0,
+          "nonzero": 0,
+          "p95": 0.0
+        },
+        "path_depth": {
+          "mean": 0.0,
+          "median": 0.0,
+          "nonzero": 0,
+          "p95": 0.0
+        },
+        "path_length": {
+          "mean": 0.0,
+          "median": 0.0,
+          "nonzero": 0,
+          "p95": 0.0
+        },
+        "query_fields": {
+          "mean": 0.0,
+          "median": 0.0,
+          "nonzero": 0,
+          "p95": 0.0
+        },
+        "query_length": {
+          "mean": 0.0,
+          "median": 0.0,
+          "nonzero": 0,
+          "p95": 0.0
+        },
+        "subdomain_depth": {
+          "mean": 1.027283930772116,
+          "median": 1.0,
+          "nonzero": 93299,
+          "p95": 1.0
+        },
+        "suffix_known": {
+          "mean": 1.0,
+          "median": 1.0,
+          "nonzero": 93315,
+          "p95": 1.0
+        },
+        "url_length": {
+          "mean": 27.234592509242887,
+          "median": 27.0,
+          "nonzero": 93315,
+          "p95": 36.0
+        },
+        "userinfo": {
+          "mean": 0.0,
+          "median": 0.0,
+          "nonzero": 0,
+          "p95": 0.0
+        }
+      },
+      "rejected": {},
+      "total": 93315
+    },
+    "phishing": {
+      "accepted": 68942,
+      "features": {
+        "digit_ratio": {
+          "mean": 0.07717835290538974,
+          "median": 0.03999999910593033,
+          "nonzero": 39903,
+          "p95": 0.27057209610939026
+        },
+        "escape_count": {
+          "mean": 0.06605552493400249,
+          "median": 0.0,
+          "nonzero": 656,
+          "p95": 0.0
+        },
+        "fragment_length": {
+          "mean": 0.3520640538423602,
+          "median": 0.0,
+          "nonzero": 589,
+          "p95": 0.0
+        },
+        "host_digit_ratio": {
+          "mean": 0.08549737657997243,
+          "median": 0.0,
+          "nonzero": 31169,
+          "p95": 0.3684210479259491
+        },
+        "host_dots": {
+          "mean": 2.253575469235009,
+          "median": 2.0,
+          "nonzero": 68942,
+          "p95": 4.0
+        },
+        "host_hyphens": {
+          "mean": 0.6744945026253952,
+          "median": 0.0,
+          "nonzero": 25556,
+          "p95": 3.0
+        },
+        "host_length": {
+          "mean": 26.653331786139074,
+          "median": 24.0,
+          "nonzero": 68942,
+          "p95": 48.0
+        },
+        "https": {
+          "mean": 0.5910765571059732,
+          "median": 1.0,
+          "nonzero": 40750,
+          "p95": 1.0
+        },
+        "idna_host": {
+          "mean": 0.0012039105334919207,
+          "median": 0.0,
+          "nonzero": 83,
+          "p95": 0.0
+        },
+        "ip_literal": {
+          "mean": 0.007281482985698123,
+          "median": 0.0,
+          "nonzero": 502,
+          "p95": 0.0
+        },
+        "nonstandard_port": {
+          "mean": 0.00010153462330654754,
+          "median": 0.0,
+          "nonzero": 7,
+          "p95": 0.0
+        },
+        "path_depth": {
+          "mean": 0.6020858112616402,
+          "median": 0.0,
+          "nonzero": 19977,
+          "p95": 3.0
+        },
+        "path_length": {
+          "mean": 9.572350671579008,
+          "median": 1.0,
+          "nonzero": 49002,
+          "p95": 54.0
+        },
+        "query_fields": {
+          "mean": 0.15119955904963592,
+          "median": 0.0,
+          "nonzero": 4205,
+          "p95": 1.0
+        },
+        "query_length": {
+          "mean": 5.95964723970874,
+          "median": 0.0,
+          "nonzero": 4207,
+          "p95": 13.0
+        },
+        "subdomain_depth": {
+          "mean": 1.212178352818311,
+          "median": 1.0,
+          "nonzero": 59948,
+          "p95": 3.0
+        },
+        "suffix_known": {
+          "mean": 0.9927185170143019,
+          "median": 1.0,
+          "nonzero": 68440,
+          "p95": 1.0
+        },
+        "url_length": {
+          "mean": 50.20202489048766,
+          "median": 38.0,
+          "nonzero": 68942,
+          "p95": 103.0
+        },
+        "userinfo": {
+          "mean": 8.702967711989788e-05,
+          "median": 0.0,
+          "nonzero": 6,
+          "p95": 0.0
+        }
+      },
+      "rejected": {},
+      "total": 68942
+    }
+  },
+  "features": [
+    "url_length",
+    "host_length",
+    "path_length",
+    "query_length",
+    "fragment_length",
+    "path_depth",
+    "query_fields",
+    "host_dots",
+    "host_hyphens",
+    "host_digit_ratio",
+    "digit_ratio",
+    "escape_count",
+    "https",
+    "userinfo",
+    "nonstandard_port",
+    "ip_literal",
+    "idna_host",
+    "suffix_known",
+    "subdomain_depth"
+  ],
+  "manifest": "1ce53084ebb58b8a54b03b696c5ab16bacbe53a165e6a0307730d954132d57f1",
+  "partition": "train",
+  "suffix_package": "5.3.1",
+  "url": "6506014655ae69a97c9db3bb8145a195334e323d625752dad985af3c52e989cd",
+  "version": "url-lexical-v1"
+}

@@ -1,0 +1,95 @@
+{
+  "version": "sms-v1",
+  "partition": "test",
+  "labels": [
+    "ham",
+    "smishing",
+    "spam"
+  ],
+  "threshold": 0.3,
+  "seed": 42,
+  "manifest": "1ce53084ebb58b8a54b03b696c5ab16bacbe53a165e6a0307730d954132d57f1",
+  "sms": "566ec74ab1fca4ce0ece29767f7405543af8dcd58aefd50ed8bd4a8de0d5fa02",
+  "train_n": 4059,
+  "test_n": 869,
+  "artifact": {
+    "sha256": "79120d3966a8b097b29705b0b14e13308bfeff72e7de2a19c812b34604297e21",
+    "bytes": 723871,
+    "fit_seconds": 1.9283103999914601,
+    "load_ms": 129.2191999964416,
+    "first_probe_ms": 1.246000058017671,
+    "synthetic_warm_n": 100,
+    "warm_median_ms": 0.7166499854065478,
+    "warm_p95_ms": 0.8278950059320778
+  },
+  "scores": {
+    "report": {
+      "ham": {
+        "precision": 0.9945130315500685,
+        "recall": 1.0,
+        "f1-score": 0.9972489683631361,
+        "support": 725.0
+      },
+      "smishing": {
+        "precision": 0.8641975308641975,
+        "recall": 0.8860759493670886,
+        "f1-score": 0.875,
+        "support": 79.0
+      },
+      "spam": {
+        "precision": 0.847457627118644,
+        "recall": 0.7692307692307693,
+        "f1-score": 0.8064516129032258,
+        "support": 65.0
+      },
+      "accuracy": 0.9723820483314154,
+      "macro avg": {
+        "precision": 0.9020560631776368,
+        "recall": 0.8851022395326192,
+        "f1-score": 0.892900193755454,
+        "support": 869.0
+      },
+      "weighted avg": {
+        "precision": 0.9716666266683351,
+        "recall": 0.9723820483314154,
+        "f1-score": 0.971864047067875,
+        "support": 869.0
+      }
+    },
+    "confusion": [
+      [
+        725,
+        0,
+        0
+      ],
+      [
+        0,
+        70,
+        9
+      ],
+      [
+        4,
+        11,
+        50
+      ]
+    ],
+    "smishing_ap": 0.9248049094747768,
+    "smishing_brier": 0.01946827689505035,
+    "recall_interval": [
+      0.8072186473165389,
+      0.9545454545454546
+    ],
+    "log_loss": 0.09821391097924506,
+    "batch_seconds": 0.08005039999261498
+  },
+  "python": "3.11.9",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "joblib": "1.5.3",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "system": "Windows",
+  "thread_limit": 1,
+  "features": "char TF-IDF 2-4, min_df=2, max_features=25000",
+  "classifier": "LinearSVC C=1, unweighted, sigmoid StratifiedGroupKFold(3)"
+}
