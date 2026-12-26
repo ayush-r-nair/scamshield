@@ -8,7 +8,8 @@ suggest ways to verify a request independently.
 
 The [Phase 3 local engine](docs/phase_3.md) combines SMS, URL and experimental
 email classifiers with behavioral evidence and English screenshot OCR.
-The API and dashboard are pending. Optional semantic matching defaults to
+The [Phase 4 FastAPI backend](docs/phase_4.md) exposes six local endpoints.
+The dashboard is pending. Optional semantic matching defaults to
 rule-based categories when offline weights are unavailable.
 
 | Held-out task | Records | Macro F1 | Target precision | Target recall |
