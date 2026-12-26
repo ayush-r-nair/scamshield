@@ -1,0 +1,141 @@
+{
+  "synthetic": true,
+  "profiles": "profiles-v1",
+  "revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "rows": [
+    {
+      "expected": "bank_kyc",
+      "predicted": "bank_kyc",
+      "similarity": 0.7651287913322449,
+      "margin": 0.29017800092697144
+    },
+    {
+      "expected": "bank_kyc",
+      "predicted": "bank_kyc",
+      "similarity": 0.6277156472206116,
+      "margin": 0.13726294040679932
+    },
+    {
+      "expected": "payment",
+      "predicted": "payment",
+      "similarity": 0.5952879190444946,
+      "margin": 0.27978384494781494
+    },
+    {
+      "expected": "payment",
+      "predicted": "payment",
+      "similarity": 0.5903260707855225,
+      "margin": 0.12625735998153687
+    },
+    {
+      "expected": "recruitment",
+      "predicted": "recruitment",
+      "similarity": 0.5842843055725098,
+      "margin": 0.2865819036960602
+    },
+    {
+      "expected": "recruitment",
+      "predicted": "unknown",
+      "similarity": 0.4501752555370331,
+      "margin": 0.011665165424346924
+    },
+    {
+      "expected": "courier",
+      "predicted": "courier",
+      "similarity": 0.5611280202865601,
+      "margin": 0.16980597376823425
+    },
+    {
+      "expected": "courier",
+      "predicted": "courier",
+      "similarity": 0.7301024198532104,
+      "margin": 0.2712462544441223
+    },
+    {
+      "expected": "investment",
+      "predicted": "investment",
+      "similarity": 0.7048977017402649,
+      "margin": 0.4134656488895416
+    },
+    {
+      "expected": "investment",
+      "predicted": "unknown",
+      "similarity": 0.4759758412837982,
+      "margin": 0.20095911622047424
+    },
+    {
+      "expected": "rewards",
+      "predicted": "rewards",
+      "similarity": 0.6079020500183105,
+      "margin": 0.1764296591281891
+    },
+    {
+      "expected": "rewards",
+      "predicted": "rewards",
+      "similarity": 0.5148892402648926,
+      "margin": 0.20414739847183228
+    },
+    {
+      "expected": "authority",
+      "predicted": "authority",
+      "similarity": 0.6780965328216553,
+      "margin": 0.2811652421951294
+    },
+    {
+      "expected": "authority",
+      "predicted": "authority",
+      "similarity": 0.5635977387428284,
+      "margin": 0.2728249430656433
+    },
+    {
+      "expected": "account",
+      "predicted": "account",
+      "similarity": 0.6365386843681335,
+      "margin": 0.09870612621307373
+    },
+    {
+      "expected": "account",
+      "predicted": "unknown",
+      "similarity": 0.44925111532211304,
+      "margin": 0.004195898771286011
+    },
+    {
+      "expected": "phishing",
+      "predicted": "phishing",
+      "similarity": 0.6088075637817383,
+      "margin": 0.14968496561050415
+    },
+    {
+      "expected": "phishing",
+      "predicted": "phishing",
+      "similarity": 0.7511895895004272,
+      "margin": 0.2478322982788086
+    },
+    {
+      "expected": "unknown",
+      "predicted": "unknown",
+      "similarity": 0.34509536623954773,
+      "margin": 0.009864479303359985
+    },
+    {
+      "expected": "unknown",
+      "predicted": "unknown",
+      "similarity": 0.46886011958122253,
+      "margin": 0.2150680124759674
+    },
+    {
+      "expected": "unknown",
+      "predicted": "unknown",
+      "similarity": 0.16676506400108337,
+      "margin": 0.03255040943622589
+    },
+    {
+      "expected": "unknown",
+      "predicted": "courier",
+      "similarity": 0.5170824527740479,
+      "margin": 0.1328311562538147
+    }
+  ],
+  "correct": 18,
+  "abstained": 6
+}

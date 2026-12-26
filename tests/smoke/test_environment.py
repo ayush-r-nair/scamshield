@@ -16,7 +16,7 @@ def test_dependencies():
         if pin:
             package, expected = pin.split("==")
             assert version(package) == expected, package
-            import_module("sklearn" if package == "scikit-learn" else package)
+            import_module({"scikit-learn": "sklearn", "Pillow": "PIL"}.get(package, package))
 
 def test_offline_domain_extraction(monkeypatch):
     import tldextract

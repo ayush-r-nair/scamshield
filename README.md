@@ -6,8 +6,10 @@ suggest ways to verify a request independently.
 
 ## Current status
 
-Phase 2 includes locally trained SMS, URL and experimental email classifiers.
-The application, OCR and combined risk assessment are still pending.
+The [Phase 3 local engine](docs/phase_3.md) combines SMS, URL and experimental
+email classifiers with behavioral evidence and English screenshot OCR.
+The API and dashboard are pending. Optional semantic matching defaults to
+rule-based categories when offline weights are unavailable.
 
 | Held-out task | Records | Macro F1 | Target precision | Target recall |
 |---|---:|---:|---:|---:|
