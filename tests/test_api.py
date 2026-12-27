@@ -1,11 +1,9 @@
 import io
 import socket
 from threading import Event, Thread
-
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image, ImageDraw, ImageFont
-
 from backend.app.engines.categories import Matcher
 from backend.app.engines.ocr import EXE, OCR
 from backend.app.engines.scan import Engine
