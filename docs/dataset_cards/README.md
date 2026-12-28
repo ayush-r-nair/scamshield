@@ -1,4 +1,4 @@
-# Phase 1 dataset cards
+# Dataset sources and preparation
 
 Source review on 26 December 2026. The three manual downloads are independent
 classification tasks. Keep raw CSV files and derived records local. The aggregate
@@ -18,7 +18,7 @@ artifacts may persist. Do not assume coverage of recent Indian scams.
 
 ## Email
 
-Phase 2 uses [a separate email v1 corpus](../email.md) and private split.
+The email classifier uses [a separate email v1 corpus](../email.md) and private split.
 The following hold applies to CEAS-08 only.
 
 Arifa Islam Champa, [Phishing Email Curated Datasets v1, Zenodo 2023](https://zenodo.org/records/8339691).

@@ -1,6 +1,6 @@
-# Phase 2 URL features
+# URL feature selection
 
-Run from the repository root after the Phase 1 split. Use the pinned environment.
+Run from the repository root after the initial split. Use the pinned environment.
 
 ```powershell
 python -B -m ml.training.audit_url
@@ -30,7 +30,7 @@ The parser does not follow links, resolve hosts or decode query values.
 | Host type | IP literal, IDNA label, recognized public suffix and subdomain depth |
 
 Host counts exclude brackets, port, credentials and a trailing root dot.
-The bundled tldextract snapshot uses the same public suffix policy as Phase 1.
+The bundled tldextract snapshot uses the same public suffix policy as the split generator.
 For IP addresses and unknown suffixes, depth is zero and suffix_known is zero.
 Indicators describe structure only. HTTPS, IDNA or an unusual port cannot
 establish legitimacy, fraud or domain ownership.
@@ -44,7 +44,7 @@ Do not change the frozen split or silently treat rejected rows as legitimate.
 The audit fits no model. Reserve validation for comparing candidates and
 the held-out test for the frozen decision.
 
-## Phase 2.5 validation
+## Hostname validation
 
 The training audit accepted all 162,257 assigned rows. All 93,315 legitimate
 URLs use HTTPS with empty paths, queries and fragments. Of 68,942 phishing
@@ -58,7 +58,7 @@ python -B -m ml.training.url
 ```
 
 The command replaces `artifacts/metrics/url_validation.json`. It checks the
-Phase 1 hashes and group assignments, then extracts training and validation
+initial hashes and group assignments, then extracts training and validation
 features. Invalid assigned inputs stop the run. No test features, fitted
 models or raw URLs are exported.
 
@@ -116,4 +116,4 @@ cutoffs and a 7.99% validation false positive rate. At 0.40 this rate fell
 to 4.12% but recall fell to 49.39%. The lower cutoff prioritizes detection.
 
 The [frozen result](../artifacts/metrics/url-v1.md) uses 33,718 test domain
-groups. Test metrics are for reporting only. See [reproduction](phase_2.md).
+groups. Test metrics are for reporting only. See [reproduction](training.md).

@@ -12,6 +12,49 @@ from backend.app.services.scans import ROOT
 
 BASE = "/v1/analyze/"
 
+def test_synthetic_privacy(client, caplog, capsys):
+    marker = "SYNTHETIC_PRIVATE_731"
+    caplog.set_level("INFO")
+    for route, payload, status in [
+        ("email", {"sender": marker, "body": "Meeting at noon"}, 200),
+        ("message", {"text": marker + "x"*10000}, 422),
+        ("url", {"url": "file:///" + marker}, 422),
+    ]:
+        response = client.post(BASE + route, json=payload)
+        assert response.status_code == status
+        assert response.headers["cache-control"] == "no-store"
+        assert marker not in response.text
+        if status == 422:
+            assert set(response.json()) == {"request_id", "error"}
+    out, err = capsys.readouterr()
+    assert marker not in caplog.text + out + err
+
+def test_synthetic_escaped_evidence(client):
+    response = client.post(BASE+"message", json={"text": "Share <b>your</b> OTP"})
+    assert response.headers["content-type"].startswith("application/json")
+    assert response.headers["x-content-type-options"] == "nosniff"
+    evidence = response.json()["report"]["evidence"]
+    assert evidence[0]["excerpt"] == "Share &lt;b&gt;your&lt;/b&gt; OTP"
+
+def test_synthetic_invalid_png(client):
+    # Pass the signature check but fail image decoding or the total pixel limit.
+    for data in (synthetic_image()[:24], synthetic_image((4001, 2000))):
+        response = client.post(BASE+"screenshot", data={"source_type": "message"},
+                               files={"image": ("synthetic.png", data, "image/png")})
+        assert response.status_code == 422
+        assert response.json()["error"] in ("invalid_image", "invalid_dimensions")
+
+def test_synthetic_ocr_abstention(client):
+    for status, confidence in [("available", 64.99), ("timeout", None), ("failed", None)]:
+        client.app.state.scans.engine.reader = lambda _: OCR(status, "Send your OTP", confidence)
+        response = client.post(BASE+"screenshot", data={"source_type": "email"},
+                               files={"image": ("synthetic.png", synthetic_image(), "image/png")})
+        data = response.json()
+        assert data["status"] == "insufficient"
+        assert data["report"]["decision"]["index"] is None
+        assert data["report"]["decision"]["band"] is None
+        assert not data["report"]["evidence"]
+
 def synthetic_image(size=(960, 120)):
     image = Image.new("RGB", size, "white")
     ImageDraw.Draw(image).text((20, 20), "Send your OTP immediately",

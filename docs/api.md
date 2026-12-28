@@ -1,8 +1,7 @@
-# Phase 4 · Understanding the local API
+# Local API reference
 
-An API is an agreement about how programs communicate. The dashboard will
-know the request format and response fields. It won't have to know how to
-load a model, recognize screenshot text or calculate the risk index.
+The dashboard sends text or an image to FastAPI and renders the returned
+report. The backend handles model loading, OCR and risk scoring.
 
 ## Follow one scan
 
@@ -16,7 +15,7 @@ load a model, recognize screenshot text or calculate the risk index.
    The annotation `payload: Message` tells FastAPI to use the Pydantic
    [input schema](../backend/app/schemas/scans.py) to validate JSON.
 4. The [scan service](../backend/app/services/scans.py) passes the validated
-   text to the Phase 3 engine. The model files are checked at startup and
+   text to the risk engine. The model files are checked at startup and
    reused. No training runs when a user sends a request.
 5. FastAPI converts the structured result to JSON. An HTTP 200 means the
    request was handled. Check the separate analysis status and warnings
@@ -25,7 +24,7 @@ load a model, recognize screenshot text or calculate the risk index.
 ## Try it with two PowerShell terminals
 
 From the repository root, with Python 3.11, trusted local models and the
-[Phase 3 dependencies](phase_3.md), use the first terminal for the server.
+[engine dependencies](risk-engine.md), use the first terminal for the server.
 Install the requirements only when setting up the environment.
 
 ```powershell
@@ -93,7 +92,7 @@ audit only. Coverage is [available, applicable]. Check the warnings,
 conflict and escalation fields alongside report.text, url, behavior,
 links, evidence, category and advice. For screenshots, show report.ocr.text
 in a plain-text editor and submit corrections to the relevant text endpoint.
-Keep excerpts inert. See [offset and scoring conventions](phase_3.md).
+Keep excerpts inert. See [offset and scoring conventions](risk-engine.md).
 
 Validation errors contain a request ID and a short error code without the
 raw input. 400 indicates a malformed request, 408 upload timeout, 413 excess
@@ -106,7 +105,7 @@ The built-in launcher disables access logs and binds only to loopback.
 CORS permits the two local UI origins on port 3000. CORS is a browser
 restriction, not authentication. Do not expose this local server publicly.
 Responses use no-store. File bytes stay in memory with a 5 MB limit, a
-16 KiB multipart overhead allowance and the Phase 3 image and pixel checks.
+16 KiB multipart overhead allowance and the OCR image and pixel checks.
 The request guard counts streamed bytes, including requests without a
 Content-Length. JSON is capped at 1,210,000 bytes. Uploads have 12 seconds.
 One process accepts four concurrent POST handlers and one CPU scan.

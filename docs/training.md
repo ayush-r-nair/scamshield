@@ -1,7 +1,7 @@
-# Phase 2 experiment record
+# Model training and evaluation
 
-The [dataset cards](dataset_cards/README.md) describe the three sources and
-Phase 1 preparation. Keep raw files, private splits and trained pipelines local.
+Start with [data access](../data/README.md) for the sources and preparation
+order. Keep raw files, private splits and trained pipelines local.
 The [split metadata](../artifacts/metrics/splits.json) pins the cleaned inputs
 and group manifest. Use the repository's pinned Python environment.
 
@@ -28,7 +28,25 @@ identity alone predicts the labels. New-source performance remains unknown.
 
 ## Reproduction
 
-From the project root in the activated environment, after Phase 1, run the
+For an independent reproduction, start with an empty directory outside
+the existing checkout. The following PowerShell commands copy the training
+source and dependency list into a new sibling folder without copying any
+private data, existing models or published test outputs. Run once from the
+repository root with the Python 3.11 environment activated.
+
+```powershell
+$experiment = New-Item -ItemType Directory -Path ../scamshield-experiment -ErrorAction Stop
+Copy-Item -Recurse ml,backend,tests,requirements.txt -Destination $experiment.FullName
+Set-Location $experiment.FullName
+python -m pip install --only-binary=:all: -r requirements.txt
+```
+
+Use the [data guide](../data/README.md) to acquire and prepare the source
+files inside that folder. Compare the regenerated audit and split hashes
+with the original reports before proceeding. Do not run this procedure
+in the existing evaluation workspace.
+
+From the project root in the activated environment, after data preparation, run the
 experiments on the frozen splits. The validation commands replace their
 aggregate reports. See [SMS](sms_validation.md) and [URL](url_features.md).
 
@@ -48,7 +66,12 @@ All three v1 test sets have been scored once. Only on an independent reproductio
 with the same inputs and frozen decisions, run the guarded exporters
 `python -B -m ml.training.finalize_sms`, `python -B -m ml.training.finalize_url`
 and `python -B -m ml.training.finalize_email`.
-Existing exports or test JSON block repeat runs. Regenerate charts and cards
+The repository already contains the three test JSON reports. Existing
+exports or reports block repeat runs by design. Preserve the published
+reports and the original evaluation workspace. For an independent build,
+use a separate experiment directory with fresh output paths and verify
+the input and split hashes before training. Never use test results for
+model selection. Regenerate charts and cards
 without scoring via `python -B -m ml.evaluation.sms_report`,
 `python -B -m ml.evaluation.url_report` or `python -B -m ml.evaluation.email_report`.
 
@@ -60,5 +83,8 @@ Missing or corrupt artifacts and invalid inputs require unavailable status.
 SMS and URL use their own 0.30 decision policies. Email uses
 `load_email` and `predict_email` in `ml.email_runtime` with threshold 0.50.
 
-Further integration requires approval for Phase 3. Recheck held-out message
-links for domain overlap before assessing combined performance.
+For deployment, compare each locally produced artifact with the reviewed
+[runtime pins](../backend/app/engines/scan.py). Independent builds can
+produce different bytes. A mismatch leaves that detector unavailable.
+Review provenance, dependencies and evaluation metadata before considering
+a new model version. Never disable verification.

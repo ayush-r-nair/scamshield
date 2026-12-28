@@ -1,0 +1,7 @@
+**
+!requirements.txt
+!backend/app/**/*.py
+!backend/app/engines/minilm.json
+!ml/*_runtime.py
+!ml/features/*.py
+!artifacts/metrics/*-v1.json

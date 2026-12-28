@@ -38,7 +38,7 @@ needed before interpreting scores as inbox risk.
 
 ## Reproduction
 
-Use the original Phase 1 SMS and CEAS-08 processed files for overlap checks.
+Use the original SMS and CEAS-08 processed files for overlap checks.
 They and the original split manifest remain unchanged. From the activated
 repository environment run the following for a fresh experiment.
 

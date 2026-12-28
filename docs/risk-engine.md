@@ -1,8 +1,8 @@
-# Phase 3 · Local risk engine
+# Local risk engine
 
-Run from the repository root with the Phase 2 virtual environment and locally
+Run from the repository root with the Python virtual environment and locally
 produced artifacts. The engine requires no service or account. It performs
-no network lookups. No API, web form or upload route is included here.
+no network lookups. The [API](api.md) wraps the same engine.
 
 ## Local use
 
@@ -11,9 +11,9 @@ python -B -m pytest tests -q -p no:cacheprovider
 python -B -m ml.evaluation.fusion
 ```
 
-The second command requires the private Phase 1 manifest, SMS records and
+The second command requires the private initial manifest, SMS records and
 trusted local models. It replaces the aggregate validation report. It never
-fits a model or reopens a Phase 2 test partition for scoring.
+fits a model or reopens a held-out test partition for scoring.
 
 ```python
 from backend.app.engines.scan import Engine
@@ -29,12 +29,12 @@ weight. For screenshots call `engine.screenshot(image_bytes, "message")`
 or select `"email"` to analyze the extracted text as body. Review
 `report.ocr.text` and resubmit corrections through the text route. OCR text
 is sensitive plain text for editing. Escape it at rendering time and never
-log reports. The UI belongs to a later phase.
+log reports.
 
-The engine loads each local model independently using pinned Phase 2
+The engine loads each local model independently using pinned model
 SHA-256 values. Replacing a model requires a reviewed pin update. Never
 accept an external Joblib file. Missing or invalid files degrade only the
-affected detector. See [model cards and dataset limitations](phase_2.md).
+affected detector. See [model cards and dataset limitations](training.md).
 
 ## Evidence and limits
 
@@ -43,7 +43,7 @@ Email uses subject, a line feed and body when subject is present.
 Screenshot offsets reference recognized text. Evidence excerpts are
 HTML-escaped for inert display, so slice the original before escaping.
 Do not turn them into links. SMS modeling separately applies NFC and
-whitespace normalization. Email uses the Phase 2 field normalizer.
+whitespace normalization. Email uses the training field normalizer.
 
 Maximum lengths are 10,000 characters for SMS, 100,000 for subject and body
 together, 1,000 for subject, 320 for sender and 8,192 for a URL.

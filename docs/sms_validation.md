@@ -1,6 +1,6 @@
-# Phase 2 SMS comparison
+# SMS model comparison
 
-From the repository root with the pinned environment and original Phase 1
+From the repository root with the pinned environment and original
 files in place, run the following in PowerShell.
 
 ```powershell

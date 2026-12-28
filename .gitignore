@@ -37,9 +37,8 @@ dist/
 .ipynb_checkpoints/
 
 # Private data, local scans and trained models
-/data/raw/
-/data/processed/
-/data/private/
+/data/*
+!/data/README.md
 /artifacts/models/
 uploads/
 scans/
